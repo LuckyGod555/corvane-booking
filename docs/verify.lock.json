@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "docs": {
+    "docs/architecture.md": {
+      "files": {
+        "next.config.ts": "1bc4bc8c7286cd65",
+        "src/app/(site)/layout.tsx": "fcc938a6ff0c4a28",
+        "src/app/kit/page.tsx": "46a48c57b378e775",
+        "src/app/layout.tsx": "2a5ae0326593474a",
+        "src/lib/cn.ts": "b2179073a79ec117",
+        "src/lib/format.ts": "a9935d450eadfa20",
+        "src/lib/site.ts": "aca763ebe0591641"
+      }
+    },
+    "docs/database/public.md": {
+      "files": {
+        "supabase/migrations/20261221120000_init.sql": "4a3ba64683089961",
+        "supabase/migrations/20261221130000_hardening.sql": "99afcaf64f672ff2",
+        "supabase/seed.sql": "a66a871898ccdd52"
+      }
+    },
+    "docs/modules/catalog.md": {
+      "files": {
+        "src/features/catalog/placeholder.ts": "83bf4fd8c97cf40a"
+      }
+    },
+    "docs/modules/home.md": {
+      "files": {
+        "src/app/(site)/page.tsx": "673552ca251b86a4",
+        "src/features/home/barbers-section.tsx": "f5ea777410f55215",
+        "src/features/home/hero.tsx": "95c68f11d6661775",
+        "src/features/home/section-heading.tsx": "0620c77007d6a741",
+        "src/features/home/services-section.tsx": "2d7840f63734495d",
+        "src/features/home/steps-section.tsx": "2e8f7de81935983d",
+        "src/features/home/visit-section.tsx": "30c22f3396d8f73a"
+      }
+    },
+    "docs/platform/layout.md": {
+      "files": {
+        "src/components/layout/logo.tsx": "c9004bc1acb8f2a1",
+        "src/components/layout/mobile-menu.tsx": "e1525d4ac61cf38b",
+        "src/components/layout/nav-links.ts": "5b7050669f9c15e7",
+        "src/components/layout/site-footer.tsx": "21d3deb99a059bc3",
+        "src/components/layout/site-header.tsx": "36282c6a3cf519a9"
+      }
+    },
+    "docs/platform/ui-kit.md": {
+      "files": {
+        "src/app/globals.css": "6e7a095793161499",
+        "src/components/providers.tsx": "c86757f643439e40",
+        "src/components/ui/alert.tsx": "bb1d770c0428880b",
+        "src/components/ui/avatar.tsx": "3168916c7fdfdd5c",
+        "src/components/ui/badge.tsx": "bd07fd7eb0f395e2",
+        "src/components/ui/button-link.tsx": "3e5fae14dad4afd6",
+        "src/components/ui/button-styles.ts": "ed1885b5ffd20129",
+        "src/components/ui/button.tsx": "30763a0d4c147f3f",
+        "src/components/ui/calendar.tsx": "072907362307679f",
+        "src/components/ui/card.tsx": "1f1fca9877e8a74d",
+        "src/components/ui/choice-chip.tsx": "e8f046a01eb3dc5b",
+        "src/components/ui/dialog.tsx": "161760e53189a57e",
+        "src/components/ui/empty-state.tsx": "fc2fea6e0f8bfae5",
+        "src/components/ui/field.tsx": "65d86e44d136af9e",
+        "src/components/ui/input.tsx": "ab4ba5e72fbcdced",
+        "src/components/ui/option-card.tsx": "7ddc6d8010eb2826",
+        "src/components/ui/select.tsx": "d9c2b938f3548d3a",
+        "src/components/ui/skeleton.tsx": "f3c56008e71850d0",
+        "src/components/ui/spinner.tsx": "3b614bb2a66564f2",
+        "src/components/ui/stepper.tsx": "7211118aabc9e1d2",
+        "src/components/ui/tabs.tsx": "f4e030c9e5878a66",
+        "src/components/ui/textarea.tsx": "0a1c7f46b71132bc",
+        "src/components/ui/theme-toggle.tsx": "811cbef0c1156287",
+        "src/features/kit/kit-section.tsx": "09a058ffa5d8528b",
+        "src/features/kit/kit-showcase.tsx": "8dec31dddf771c5d"
+      }
+    }
+  }
+}

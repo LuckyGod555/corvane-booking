@@ -1,0 +1,156 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f8f6f2;
+  --surface: #ffffff;
+  --surface-muted: #f1ede6;
+  --foreground: #1c1917;
+  --muted-foreground: #6b635b;
+  --border: #e4ded4;
+  --border-strong: #cfc6b8;
+  --ring: #b07a2a;
+  --primary: #1c1917;
+  --primary-hover: #332e2a;
+  --primary-foreground: #f8f6f2;
+  --accent: #b07a2a;
+  --accent-hover: #96661f;
+  --accent-foreground: #ffffff;
+  --accent-soft: #f6ecdc;
+  --accent-soft-foreground: #7a5217;
+  --success: #15803d;
+  --success-soft: #e7f5ec;
+  --success-soft-foreground: #166534;
+  --warning: #b45309;
+  --warning-soft: #fdf1e2;
+  --warning-soft-foreground: #92400e;
+  --danger: #c2410c;
+  --danger-hover: #a3360a;
+  --danger-foreground: #ffffff;
+  --danger-soft: #fdece6;
+  --danger-soft-foreground: #9a3412;
+  --info: #1d4ed8;
+  --info-soft: #e8eefc;
+  --info-soft-foreground: #1e40af;
+  --overlay: rgb(28 25 23 / 0.5);
+  --shadow-color: 28 25 23;
+}
+
+.dark {
+  --background: #12100e;
+  --surface: #1b1815;
+  --surface-muted: #24201c;
+  --foreground: #f2ede6;
+  --muted-foreground: #a89f94;
+  --border: #2f2a25;
+  --border-strong: #433c35;
+  --ring: #d9a54c;
+  --primary: #f2ede6;
+  --primary-hover: #ffffff;
+  --primary-foreground: #12100e;
+  --accent: #d9a54c;
+  --accent-hover: #e6b866;
+  --accent-foreground: #12100e;
+  --accent-soft: #2e2416;
+  --accent-soft-foreground: #e9c17a;
+  --success: #4ade80;
+  --success-soft: #14271b;
+  --success-soft-foreground: #86efac;
+  --warning: #fbbf24;
+  --warning-soft: #2b2112;
+  --warning-soft-foreground: #fcd34d;
+  --danger: #f97350;
+  --danger-hover: #fb8d6f;
+  --danger-foreground: #12100e;
+  --danger-soft: #2f1812;
+  --danger-soft-foreground: #fdba9f;
+  --info: #7aa2ff;
+  --info-soft: #151f35;
+  --info-soft-foreground: #a9c1ff;
+  --overlay: rgb(0 0 0 / 0.65);
+  --shadow-color: 0 0 0;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-fraunces);
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-fg: var(--foreground);
+  --color-muted: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-fg: var(--primary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-fg: var(--accent-foreground);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-soft-fg: var(--accent-soft-foreground);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-success-soft-fg: var(--success-soft-foreground);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-warning-soft-fg: var(--warning-soft-foreground);
+  --color-danger: var(--danger);
+  --color-danger-hover: var(--danger-hover);
+  --color-danger-fg: var(--danger-foreground);
+  --color-danger-soft: var(--danger-soft);
+  --color-danger-soft-fg: var(--danger-soft-foreground);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --color-info-soft-fg: var(--info-soft-foreground);
+  --color-overlay: var(--overlay);
+  --shadow-card:
+    0 1px 2px rgb(var(--shadow-color) / 0.06), 0 1px 3px rgb(var(--shadow-color) / 0.04);
+  --shadow-pop: 0 12px 32px -12px rgb(var(--shadow-color) / 0.3);
+}
+
+html {
+  scrollbar-gutter: stable;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-background font-sans text-fg antialiased;
+}
+
+::selection {
+  background: var(--accent-soft);
+  color: var(--accent-soft-foreground);
+}
+
+dialog::backdrop {
+  background: var(--overlay);
+  backdrop-filter: blur(2px);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+dialog[open] {
+  animation: dialog-in 0.18s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  dialog[open] {
+    animation: none;
+  }
+}
