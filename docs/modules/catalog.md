@@ -4,11 +4,11 @@ Services and barbers that customers can book. Read by the home page now and by b
 
 ## How it works
 
-`placeholder.ts` exports the catalog types (`CatalogService`, `CatalogBarber`) and static lists of six services and four barbers. Prices are integer cents, durations are minutes.
+`getCatalog()` (`queries.ts`) reads active services, active barbers and the barber–service links with the [public Supabase client](../platform/supabase.md) and maps them to the types in `types.ts`. Prices are integer cents, durations minutes; each barber carries the ids of the services they perform. The function is `use cache` with `cacheLife("hours")` and tag `catalog`, so the home page renders it into the static shell. Links to booking use the service `slug`.
 
 ## Known gaps
 
-- Static placeholder data. The [database tables](../database/public.md) exist and are seeded with the same catalog; reading them (inside `use cache`, so the catalog stays in the static shell) is `Planned`.
+- Nothing calls `updateTag("catalog")` yet, because the catalog has no editor; changes in the database show up within the cache lifetime.
 
 ## Related
 

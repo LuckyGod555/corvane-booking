@@ -15,6 +15,7 @@ import Dialog from "@/components/ui/dialog";
 import EmptyState from "@/components/ui/empty-state";
 import Field from "@/components/ui/field";
 import Input from "@/components/ui/input";
+import Menu, { menuItemStyles } from "@/components/ui/menu";
 import OptionCard from "@/components/ui/option-card";
 import Select from "@/components/ui/select";
 import Skeleton from "@/components/ui/skeleton";
@@ -292,6 +293,17 @@ export default function KitShowcase() {
           description="When you book an appointment it will show up here."
           action={<ButtonLink href="/kit">Book now</ButtonLink>}
         />
+      </KitSection>
+      <KitSection title="Menu">
+        <Menu label="Account menu" align="start" trigger={<Avatar name="Alex Carter" size="sm" />}>
+          <p className="px-3 py-2 text-xs text-muted">alex@example.com</p>
+          <a href="/kit" className={menuItemStyles}>
+            My bookings
+          </a>
+          <button type="button" className={menuItemStyles}>
+            Sign out
+          </button>
+        </Menu>
       </KitSection>
       <KitSection title="Dialog and toast">
         <div className="flex flex-wrap gap-2">

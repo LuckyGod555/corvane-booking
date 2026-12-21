@@ -4,7 +4,7 @@ Online booking for a fictional barbershop, built as a portfolio project. Custome
 
 ## State of the documentation
 
-The project is being built. Implemented: theme, UI kit, public layout and the home page with placeholder catalog data. The database schema is applied to the Supabase project. Auth, booking, payments, account, admin and emails are `Planned` — see the module index.
+The project is being built. Implemented: theme, UI kit, public layout, home page with the catalog from the database, sign-in and sign-up with demo accounts, the customer bookings list and a basic admin list. Booking flow, payments, cancellations, the admin schedule and emails are `Planned` — see the module index.
 
 ## Reading order
 
@@ -22,7 +22,9 @@ The project is being built. Implemented: theme, UI kit, public layout and the ho
 | `src/features/<module>/` | Feature code of one product module |
 | `src/components/ui/` | UI kit (shared components) |
 | `src/components/layout/` | Site header, footer, navigation |
-| `src/lib/` | Small shared helpers and site constants |
+| `src/lib/` | Small shared helpers, site constants, Supabase clients |
+| `src/proxy.ts` | Session refresh and optimistic route protection |
+| `scripts/` | Maintenance scripts (`pnpm demo:users`) |
 | `supabase/` | SQL migrations, seed data and Supabase CLI config (`config.jsonc`, local development only) |
 | `docs/` | This documentation |
 

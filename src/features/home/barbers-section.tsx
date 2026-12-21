@@ -1,5 +1,5 @@
 import Avatar from "@/components/ui/avatar";
-import type { CatalogBarber } from "@/features/catalog/placeholder";
+import type { CatalogBarber } from "@/features/catalog/types";
 import SectionHeading from "./section-heading";
 
 interface Props {

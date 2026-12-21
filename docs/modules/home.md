@@ -9,7 +9,7 @@ The page (`src/app/(site)/page.tsx`) stacks five sections, top to bottom:
 | Section | Anchor | Content |
 | --- | --- | --- |
 | Hero | — | Headline, calls to action, a static preview of the booking card |
-| Services | `#services` | Service cards with price and duration; each links to `/book?service=<id>` |
+| Services | `#services` | Service cards with price and duration; each links to `/book?service=<slug>` |
 | Barbers | `#barbers` | Barber avatars, titles and short bios |
 | How it works | — | Three booking steps |
 | Visit | `#visit` | Address, phone, opening hours from `src/lib/site.ts` |
@@ -29,12 +29,11 @@ The header navigation links to the three anchors.
 
 ## Data
 
-Services and barbers come from the [catalog](catalog.md). The hero preview and the rating line are static marketing copy.
+Services and barbers come from the [catalog](catalog.md) (`getCatalog()`, cached). The hero preview and the rating line are static marketing copy.
 
 ## Known gaps
 
-- `/book` (linked from the page) and `/login` (linked from the header) do not exist yet (`Planned`).
-- The catalog is placeholder data until the database is connected.
+- `/book`, linked from the page, does not exist yet (`Planned`).
 
 ## Related
 

@@ -1,7 +1,7 @@
 import { ArrowRight, Clock } from "lucide-react";
 import Link from "next/link";
 import Card from "@/components/ui/card";
-import type { CatalogService } from "@/features/catalog/placeholder";
+import type { CatalogService } from "@/features/catalog/types";
 import { formatDuration, formatPrice } from "@/lib/format";
 import SectionHeading from "./section-heading";
 
@@ -35,7 +35,7 @@ export default function ServicesSection({ services }: Props) {
                     {formatDuration(service.durationMin)}
                   </span>
                   <Link
-                    href={`/book?service=${service.id}`}
+                    href={`/book?service=${service.slug}`}
                     className="inline-flex items-center gap-1 font-medium text-accent-soft-fg after:absolute after:inset-0 hover:underline dark:text-accent"
                   >
                     Book

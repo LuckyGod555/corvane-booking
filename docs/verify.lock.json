@@ -8,8 +8,14 @@
         "src/app/kit/page.tsx": "46a48c57b378e775",
         "src/app/layout.tsx": "2a5ae0326593474a",
         "src/lib/cn.ts": "b2179073a79ec117",
-        "src/lib/format.ts": "a9935d450eadfa20",
-        "src/lib/site.ts": "aca763ebe0591641"
+        "src/lib/format.ts": "bd6d24af79655b7a",
+        "src/lib/site.ts": "aca763ebe0591641",
+        "src/lib/supabase/admin.ts": "c28b27842cff4865",
+        "src/lib/supabase/client.ts": "fd95b6ad9701ea99",
+        "src/lib/supabase/database.types.ts": "0585d65bf47838d7",
+        "src/lib/supabase/env.ts": "ac74a2f1c24a6ddf",
+        "src/lib/supabase/public.ts": "9f8c02ba74ab7097",
+        "src/lib/supabase/server.ts": "1e897866a98cecc3"
       }
     },
     "docs/database/public.md": {
@@ -19,18 +25,53 @@
         "supabase/seed.sql": "a66a871898ccdd52"
       }
     },
+    "docs/modules/account.md": {
+      "files": {
+        "src/app/(site)/account/page.tsx": "441dd9d0eefe49f7",
+        "src/features/account/account-bookings.tsx": "7658dff0bfe72442",
+        "src/features/account/booking-card.tsx": "ecff7ce2512f8329",
+        "src/features/account/queries.ts": "9f7ff78456d38623",
+        "src/features/booking/status.ts": "34401f4ddf2b208f"
+      }
+    },
+    "docs/modules/admin.md": {
+      "files": {
+        "src/app/(site)/admin/page.tsx": "cbfb3474ef5d99d3",
+        "src/features/admin/queries.ts": "45334cc57d24f310",
+        "src/features/admin/upcoming-bookings.tsx": "4789317fb867c3ce"
+      }
+    },
+    "docs/modules/auth.md": {
+      "files": {
+        "scripts/demo-users.mts": "14b4d39bd28a8d7c",
+        "src/app/(site)/login/page.tsx": "c45175d11331300e",
+        "src/features/auth/actions.ts": "4116d085dc7411ca",
+        "src/features/auth/auth-panel.tsx": "cd9887bd004585c8",
+        "src/features/auth/demo-accounts.ts": "af7e60eea1b7c57a",
+        "src/features/auth/demo-sign-in.tsx": "b94237c4957e9a1b",
+        "src/features/auth/mobile-user-links.tsx": "4386adb72e7ba85a",
+        "src/features/auth/safe-next.ts": "cb0a4f2154625657",
+        "src/features/auth/schemas.ts": "f0fc3672a3df8da4",
+        "src/features/auth/session.ts": "6837748229cb419c",
+        "src/features/auth/sign-in-form.tsx": "603bb8d1b26c53da",
+        "src/features/auth/sign-up-form.tsx": "71d4f4f5100c0c41",
+        "src/features/auth/user-nav.tsx": "6cb0a5a9ef6e1639",
+        "src/proxy.ts": "fca686cbfa8d105f"
+      }
+    },
     "docs/modules/catalog.md": {
       "files": {
-        "src/features/catalog/placeholder.ts": "83bf4fd8c97cf40a"
+        "src/features/catalog/queries.ts": "078c5d3d77d053d5",
+        "src/features/catalog/types.ts": "42b0fd39a5a3ae6a"
       }
     },
     "docs/modules/home.md": {
       "files": {
-        "src/app/(site)/page.tsx": "673552ca251b86a4",
-        "src/features/home/barbers-section.tsx": "f5ea777410f55215",
+        "src/app/(site)/page.tsx": "0c571bf131879c71",
+        "src/features/home/barbers-section.tsx": "e1f8283f5a47e867",
         "src/features/home/hero.tsx": "95c68f11d6661775",
         "src/features/home/section-heading.tsx": "0620c77007d6a741",
-        "src/features/home/services-section.tsx": "2d7840f63734495d",
+        "src/features/home/services-section.tsx": "fbdacb4b5b641856",
         "src/features/home/steps-section.tsx": "2e8f7de81935983d",
         "src/features/home/visit-section.tsx": "30c22f3396d8f73a"
       }
@@ -38,10 +79,20 @@
     "docs/platform/layout.md": {
       "files": {
         "src/components/layout/logo.tsx": "c9004bc1acb8f2a1",
-        "src/components/layout/mobile-menu.tsx": "e1525d4ac61cf38b",
+        "src/components/layout/mobile-menu.tsx": "f2dc52cb505f87ab",
         "src/components/layout/nav-links.ts": "5b7050669f9c15e7",
         "src/components/layout/site-footer.tsx": "21d3deb99a059bc3",
-        "src/components/layout/site-header.tsx": "36282c6a3cf519a9"
+        "src/components/layout/site-header.tsx": "70bf5f7ded8c58d5"
+      }
+    },
+    "docs/platform/supabase.md": {
+      "files": {
+        "src/lib/supabase/admin.ts": "c28b27842cff4865",
+        "src/lib/supabase/client.ts": "fd95b6ad9701ea99",
+        "src/lib/supabase/database.types.ts": "0585d65bf47838d7",
+        "src/lib/supabase/env.ts": "ac74a2f1c24a6ddf",
+        "src/lib/supabase/public.ts": "9f8c02ba74ab7097",
+        "src/lib/supabase/server.ts": "1e897866a98cecc3"
       }
     },
     "docs/platform/ui-kit.md": {
@@ -61,6 +112,7 @@
         "src/components/ui/empty-state.tsx": "fc2fea6e0f8bfae5",
         "src/components/ui/field.tsx": "65d86e44d136af9e",
         "src/components/ui/input.tsx": "ab4ba5e72fbcdced",
+        "src/components/ui/menu.tsx": "d4113280b8deea74",
         "src/components/ui/option-card.tsx": "7ddc6d8010eb2826",
         "src/components/ui/select.tsx": "d9c2b938f3548d3a",
         "src/components/ui/skeleton.tsx": "f3c56008e71850d0",
@@ -70,7 +122,7 @@
         "src/components/ui/textarea.tsx": "0a1c7f46b71132bc",
         "src/components/ui/theme-toggle.tsx": "811cbef0c1156287",
         "src/features/kit/kit-section.tsx": "09a058ffa5d8528b",
-        "src/features/kit/kit-showcase.tsx": "8dec31dddf771c5d"
+        "src/features/kit/kit-showcase.tsx": "38dff8ea94c392f8"
       }
     }
   }
