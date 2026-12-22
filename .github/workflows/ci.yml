@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  check:
+    name: Lint, types and tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: pnpm
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Lint and format (Biome)
+        run: pnpm lint
+      - name: Generate route types
+        run: pnpm next typegen
+      - name: Type check
+        run: pnpm exec tsc --noEmit
+      - name: Unit and database tests
+        run: pnpm test

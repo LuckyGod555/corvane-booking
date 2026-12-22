@@ -26,7 +26,7 @@ The project is being built. Implemented: theme, UI kit, public layout, home page
 | `src/proxy.ts` | Session refresh and optimistic route protection |
 | `scripts/` | Maintenance scripts (`pnpm demo:reset`) |
 | `vercel.json` | Vercel Cron schedule |
-| `supabase/` | SQL migrations, seed data and Supabase CLI config (`config.jsonc`, local development only) |
+| `supabase/` | SQL migrations, seed data, database tests (`tests/`) and Supabase CLI config (`config.jsonc`, local development only) |
 | `docs/` | This documentation |
 
 ## Where each fact lives
@@ -44,7 +44,7 @@ The project is being built. Implemented: theme, UI kit, public layout, home page
 ## Rules
 
 - **Code style.** Biome is the only linter and formatter (`pnpm lint`, `pnpm format`). Components are `export default function Name({...}: Props)`, handlers are arrow functions named `handle*`, callback props `on*`. No trailing commas. No comments in code. Screens are built only from UI kit components and theme tokens; a new variant goes into the kit and the `/kit` showcase first.
-- **Checks before a change is done.** `pnpm lint`, `pnpm build`, the change checked in a browser (light and dark theme, mobile width), `node docs/verify.mjs` passes.
+- **Checks before a change is done.** `pnpm lint`, `pnpm test`, `pnpm build`, the change checked in a browser (light and dark theme, mobile width), `node docs/verify.mjs` passes.
 - **Version.** `version` in `package.json` changes once per release, in the change that lands on `main`, following semver (`fix` → patch, `feat` → minor, breaking → major). The release commit is tagged `vX.Y.Z`. Regular commits and pull requests do not touch it.
 - **Secrets.** Keys for Supabase, Stripe and Resend and the webhook secret live only in `.env.local` and in Vercel project settings. They never go into git, docs or the README.
 - **Commits.** No AI or agent signatures in commits, pull requests or code: no `Co-Authored-By` trailers, no "Generated with" lines.

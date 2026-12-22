@@ -8,6 +8,7 @@
         "src/app/kit/page.tsx": "46a48c57b378e775",
         "src/app/layout.tsx": "2a5ae0326593474a",
         "src/lib/cn.ts": "b2179073a79ec117",
+        "src/lib/format.test.ts": "d36c817752fa6666",
         "src/lib/format.ts": "bd6d24af79655b7a",
         "src/lib/site.ts": "aca763ebe0591641",
         "src/lib/stripe/server.ts": "d39b2d9452a245cf",
@@ -57,6 +58,7 @@
         "src/features/auth/demo-accounts.ts": "af7e60eea1b7c57a",
         "src/features/auth/demo-sign-in.tsx": "463aa64215134be6",
         "src/features/auth/mobile-user-links.tsx": "4386adb72e7ba85a",
+        "src/features/auth/safe-next.test.ts": "ce20a549433f4df2",
         "src/features/auth/safe-next.ts": "cb0a4f2154625657",
         "src/features/auth/schemas.ts": "f0fc3672a3df8da4",
         "src/features/auth/session.ts": "6837748229cb419c",
@@ -74,7 +76,9 @@
         "src/features/booking/booking-page.tsx": "df422a725a1f09e0",
         "src/features/booking/booking-summary.tsx": "b8bf9c7cd0a0fe14",
         "src/features/booking/booking-wizard.tsx": "9d8fbd16dd26b0f9",
+        "src/features/booking/dates.test.ts": "ab5d3f782f676771",
         "src/features/booking/dates.ts": "faa5c41fa075fc05",
+        "src/features/booking/status.test.ts": "007dddee9709f64c",
         "src/features/booking/status.ts": "f54da9f180759f1a",
         "src/features/booking/use-slots.ts": "ddaf4ada5ee3aaa1"
       }
@@ -133,6 +137,18 @@
         "src/lib/supabase/env.ts": "ac74a2f1c24a6ddf",
         "src/lib/supabase/public.ts": "9f8c02ba74ab7097",
         "src/lib/supabase/server.ts": "1e897866a98cecc3"
+      }
+    },
+    "docs/platform/testing.md": {
+      "files": {
+        ".github/workflows/ci.yml": "900528a6d5f16d1b",
+        "src/features/auth/safe-next.test.ts": "ce20a549433f4df2",
+        "src/features/booking/dates.test.ts": "ab5d3f782f676771",
+        "src/features/booking/status.test.ts": "007dddee9709f64c",
+        "src/lib/format.test.ts": "d36c817752fa6666",
+        "supabase/tests/database.test.ts": "9645afdaa6f5efa0",
+        "supabase/tests/harness.ts": "c3e89e6074966caf",
+        "vitest.config.mts": "8ea2895a899895c3"
       }
     },
     "docs/platform/ui-kit.md": {
