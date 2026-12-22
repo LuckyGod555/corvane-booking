@@ -80,7 +80,7 @@ Constraints: PK `id` (identity), unique `(barber_id, weekday)`, checks `weekday`
 | `starts_at`, `ends_at` | `timestamptz` | `starts_at < ends_at` |
 | `status` | `booking_status` | Default `pending` |
 | `price_cents` | `integer` | Copied from the service when booked, > 0 |
-| `hold_expires_at` | `timestamptz`, null | End of the 30-minute payment hold of a `pending` booking |
+| `hold_expires_at` | `timestamptz`, null | End of the 35-minute payment hold of a `pending` booking; cleared on confirmation |
 | `stripe_checkout_session_id` | `text`, null | Unique |
 | `stripe_payment_intent_id` | `text`, null | Set when paid |
 | `refunded_at`, `cancelled_at` | `timestamptz`, null | |
@@ -117,10 +117,10 @@ The server writes payment fields with the service role key, which bypasses RLS.
 | --- | --- | --- |
 | `private.is_admin()` | anon and authenticated have EXECUTE, which the policies need; not callable over the API because `private` is not an exposed schema | `true` if the caller's profile has role `admin`; `false` for anon |
 | `get_available_slots(service, date, barber?)` | anon, authenticated | Free start times for an active service on that local date, per active barber who performs it, on a 15-minute grid from the barber's shift start: inside the shift, at least 30 minutes from now, at most 30 days ahead, not overlapping a confirmed booking or an unexpired hold. Returns only `barber_id` and `starts_at` |
-| `create_booking(service, starts_at, barber?)` | authenticated | Active service only. Validates the time: minutes on a 15-minute clock grid, at least 30 minutes ahead, at most 30 days ahead, inside the barber's shift and ending on the same local date. Allows at most 3 active holds per customer. Candidate barbers are active and perform the service; with a barber given only that barber is tried, otherwise barbers are tried by `sort_order`. Expired overlapping holds of the candidate are set to `cancelled` with `cancelled_at`, then a `pending` booking is inserted with the service's price and a 30-minute hold. Errors: `not_authenticated`, `service_not_found`, `invalid_time`, `too_many_holds`, `slot_unavailable` |
+| `create_booking(service, starts_at, barber?)` | authenticated | Active service only. Validates the time: minutes on a 15-minute clock grid, at least 30 minutes ahead, at most 30 days ahead, inside the barber's shift and ending on the same local date. Allows at most 3 active holds per customer. Candidate barbers are active and perform the service; with a barber given only that barber is tried, otherwise barbers are tried by `sort_order`. Expired overlapping holds of the candidate are set to `cancelled` with `cancelled_at`, then a `pending` booking is inserted with the service's price and a 35-minute hold (`20261222120000_payment_hold.sql`; the Stripe session lives 30 minutes). Errors: `not_authenticated`, `service_not_found`, `invalid_time`, `too_many_holds`, `slot_unavailable` |
 | `handle_new_user()` | Trigger only | Creates the profile |
 
-All functions are `security definer` with an empty `search_path`. The Supabase security advisor flags `get_available_slots` and `create_booking` as callable `security definer` functions and `stripe_events` as a table with RLS and no policies; all three are intentional.
+All functions are `security definer` with an empty `search_path`. The Supabase security advisor flags `get_available_slots` and `create_booking` as callable `security definer` functions and `stripe_events` as a table with RLS and no policies; all three are intentional. It also warns that leaked-password protection is off (an Auth setting; not checked whether the Free plan offers it).
 
 ## Seed data
 

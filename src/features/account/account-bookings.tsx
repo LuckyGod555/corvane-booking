@@ -1,5 +1,6 @@
 import { CalendarX } from "lucide-react";
 import { connection } from "next/server";
+import Alert from "@/components/ui/alert";
 import ButtonLink from "@/components/ui/button-link";
 import EmptyState from "@/components/ui/empty-state";
 import Tabs from "@/components/ui/tabs";
@@ -10,17 +11,18 @@ import { getMyBookings } from "./queries";
 interface Props {
   searchParams: Promise<{
     tab?: string;
+    payment?: string;
   }>;
 }
 
 export default async function AccountBookings({ searchParams }: Props) {
   const user = await requireUser("/account");
-  const { tab } = await searchParams;
+  const { tab, payment } = await searchParams;
 
   await connection();
 
-  const bookings = await getMyBookings(user.id);
   const now = Date.now();
+  const bookings = await getMyBookings(user.id, now);
   const upcoming = bookings
     .filter(
       (booking) =>
@@ -37,6 +39,12 @@ export default async function AccountBookings({ searchParams }: Props) {
       <p className="mt-2 text-muted">
         Signed in as <span className="font-medium text-fg">{user.fullName || user.email}</span>
       </p>
+      {payment === "cancelled" && (
+        <Alert tone="warning" title="Payment not completed" className="mt-6">
+          Your slot stays on hold for a few more minutes. Use Pay now to finish or Cancel to release
+          it.
+        </Alert>
+      )}
       <div className="mt-8 flex flex-wrap items-center justify-between gap-4">
         <Tabs
           label="Bookings"
@@ -60,7 +68,7 @@ export default async function AccountBookings({ searchParams }: Props) {
       </div>
       <div className="mt-6 space-y-3">
         {list.length ? (
-          list.map((booking) => <BookingCard key={booking.id} booking={booking} />)
+          list.map((booking) => <BookingCard key={booking.id} booking={booking} now={now} />)
         ) : (
           <EmptyState
             icon={CalendarX}

@@ -102,7 +102,9 @@ export const signInAsDemo = async (formData: FormData) => {
     redirect("/login?error=demo");
   }
 
-  redirect(role === "admin" ? "/admin" : safeNext(formData.get("next")));
+  const next = formData.get("next");
+
+  redirect(role === "admin" && !next ? "/admin" : safeNext(next));
 };
 
 export const signOut = async () => {

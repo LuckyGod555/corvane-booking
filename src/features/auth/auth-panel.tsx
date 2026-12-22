@@ -16,7 +16,7 @@ interface Props {
 
 export default async function AuthPanel({ searchParams }: Props) {
   const params = await searchParams;
-  const next = safeNext(params.next);
+  const next = params.next ? safeNext(params.next) : "";
   const signUp = params.mode === "signup";
   const query = (mode?: string) =>
     `/login?${new URLSearchParams({

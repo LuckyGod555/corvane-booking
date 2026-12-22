@@ -9,7 +9,8 @@
 | UI kit | `src/components/ui/` | Generic components with no product knowledge |
 | Layout | `src/components/layout/` | Site chrome shared by every public page |
 | Helpers | `src/lib/` | Formatting, class names, site constants, [Supabase clients](platform/supabase.md) |
-| Proxy | `src/proxy.ts` | Refreshes the session cookies; optimistic redirect of protected routes |
+| Proxy | `src/proxy.ts` | Refreshes the session cookies; optimistic redirect of protected routes. Not run for `/api/*` |
+| API | `src/app/api/` | Route handlers for external callers (Stripe webhook) |
 
 A feature may import the kit, layout and helpers; the kit imports only helpers. The site header is the one place where layout imports a feature: it renders the account slot from auth. Features may import `requireUser`/`requireAdmin` from auth, the catalog types and the booking status labels; otherwise they do not import each other's internals.
 
@@ -23,7 +24,8 @@ A feature may import the kit, layout and helpers; the kit imports only helpers. 
 Cache Components and Partial Prefetching are enabled (`next.config.ts`). Every route is prerendered into a static shell:
 
 - Static content and data that is the same for every visitor (catalog) are part of the shell.
-- Anything that depends on the request (session cookies, the current time) must sit inside a `<Suspense>` boundary, otherwise the build and the dev overlay report a blocking route. Code that reads the current time after cookies calls `await connection()` or `await io()` first. Rule for booking: "today" must be computed on the server in the shop's time zone, not with `new Date()` during render.
+- Anything that depends on the request (session cookies, the current time) must sit inside a `<Suspense>` boundary, otherwise the build and the dev overlay report a blocking route. Code that reads the current time after cookies calls `await connection()` or `await io()` first. "Today" for booking is computed on the server in the shop's time zone after `connection()` (`shopDateRange`).
+- With Cache Components, Next.js keeps up to 3 visited routes alive with React `<Activity>` instead of unmounting them, so client state survives navigation. Components that initialise state from the URL re-sync it when the URL changes from outside (the booking wizard watches `useSearchParams()`), and transient UI resets itself (the account menu closes when one of its links is clicked).
 
 ## Theme
 

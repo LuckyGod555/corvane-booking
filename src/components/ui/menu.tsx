@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useId, useRef, useState } from "react";
+import { type MouseEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { cn } from "@/lib/cn";
 
 interface Props {
@@ -46,6 +46,12 @@ export default function Menu({ trigger, label, align = "end", children }: Props)
 
   const handleToggle = () => setOpen((current) => !current);
 
+  const handlePanelClick = (event: MouseEvent<HTMLDivElement>) => {
+    if ((event.target as HTMLElement).closest("a")) {
+      setOpen(false);
+    }
+  };
+
   return (
     <div ref={ref} className="relative">
       <button
@@ -61,6 +67,7 @@ export default function Menu({ trigger, label, align = "end", children }: Props)
       {open && (
         <div
           id={id}
+          onClickCapture={handlePanelClick}
           className={cn(
             "absolute top-full z-50 mt-2 w-56 rounded-xl border border-border bg-surface p-1 shadow-pop",
             align === "end" ? "right-0" : "left-0"

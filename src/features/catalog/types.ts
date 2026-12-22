@@ -14,6 +14,7 @@ export type CatalogBarber = {
   title: string;
   bio: string;
   serviceIds: string[];
+  weekdays: number[];
 };
 
 export type Catalog = {

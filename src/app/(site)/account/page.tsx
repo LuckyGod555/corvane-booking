@@ -22,7 +22,9 @@ export default function AccountPage({ searchParams }: PageProps<"/account">) {
           </div>
         }
       >
-        <AccountBookings searchParams={searchParams as Promise<{ tab?: string }>} />
+        <AccountBookings
+          searchParams={searchParams as Promise<{ tab?: string; payment?: string }>}
+        />
       </Suspense>
     </div>
   );

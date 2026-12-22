@@ -3,14 +3,22 @@ import Badge from "@/components/ui/badge";
 import Card from "@/components/ui/card";
 import { bookingStatus } from "@/features/booking/status";
 import { formatPrice, formatShopDate, formatShopTime } from "@/lib/format";
+import BookingActions from "./booking-actions";
 import type { CustomerBooking } from "./queries";
 
 interface Props {
   booking: CustomerBooking;
+  now: number;
 }
 
-export default function BookingCard({ booking }: Props) {
+const freeCancellationMs = 24 * 60 * 60 * 1000;
+
+export default function BookingCard({ booking, now }: Props) {
   const status = bookingStatus[booking.status];
+  const active = booking.status === "pending" || booking.status === "confirmed";
+  const canCancel =
+    booking.status === "pending" ||
+    new Date(booking.startsAt).getTime() - now >= freeCancellationMs;
 
   return (
     <Card className="flex flex-col gap-4 sm:flex-row sm:items-center">
@@ -36,11 +44,23 @@ export default function BookingCard({ booking }: Props) {
           {formatShopDate(booking.startsAt)}, {formatShopTime(booking.startsAt)}–
           {formatShopTime(booking.endsAt)} ET
         </p>
+        {active && (
+          <div className="pt-2">
+            <BookingActions
+              bookingId={booking.id}
+              status={booking.status === "pending" ? "pending" : "confirmed"}
+              canCancel={canCancel}
+            />
+          </div>
+        )}
       </div>
       <div className="flex items-center justify-between gap-3 sm:flex-col sm:items-end">
-        <Badge tone={status.tone} dot>
-          {status.label}
-        </Badge>
+        <div className="flex flex-wrap gap-1.5 sm:justify-end">
+          <Badge tone={status.tone} dot>
+            {status.label}
+          </Badge>
+          {booking.refunded && <Badge tone="info">Refunded</Badge>}
+        </div>
         <span className="font-display text-lg font-semibold">
           {formatPrice(booking.priceCents)}
         </span>

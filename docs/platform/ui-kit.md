@@ -29,7 +29,7 @@ Generic components and design tokens. Every screen is built from these; new vari
 | `Calendar` | Month grid on `yyyy-MM-dd` strings; `minDate`, `maxDate`, `isDateDisabled`; week starts on Sunday |
 | `Stepper` | Steps with done, current, upcoming |
 | `Tabs` | Link tabs with optional counts; the active tab gets `aria-current` |
-| `Menu` | Dropdown opened by a trigger (`label` is its accessible name); `align` `start` or `end`; closes on outside click and Escape. `menuItemStyles` styles its links and buttons |
+| `Menu` | Dropdown opened by a trigger (`label` is its accessible name); `align` `start` or `end`; closes on outside click, Escape and a click on a link inside it (not on buttons, so a form submit inside the menu is not cancelled). `menuItemStyles` styles its links and buttons |
 | `Dialog` | Native `<dialog>` with title, description, footer; closes on Escape and the close button |
 | `ThemeToggle` | Light/dark switch; icons swap with CSS so there is no hydration mismatch |
 

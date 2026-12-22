@@ -4,7 +4,7 @@ Online booking for a fictional barbershop, built as a portfolio project. Custome
 
 ## State of the documentation
 
-The project is being built. Implemented: theme, UI kit, public layout, home page with the catalog from the database, sign-in and sign-up with demo accounts, the customer bookings list and a basic admin list. Booking flow, payments, cancellations, the admin schedule and emails are `Planned` — see the module index.
+The project is being built. Implemented: theme, UI kit, public layout, home page with the catalog from the database, sign-in and sign-up with demo accounts, the booking flow with Stripe Checkout (test mode), webhook confirmation, pay-later and cancellation with refunds, the customer bookings list and a basic admin list. The admin schedule, emails and the daily demo reset are `Planned` — see the module index.
 
 ## Reading order
 

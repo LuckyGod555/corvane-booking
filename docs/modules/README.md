@@ -6,9 +6,9 @@ Product modules. Each lives in `src/features/<module>/` and has one document her
 | --- | --- | --- | --- |
 | Home | `src/features/home/` | Implemented | [home.md](home.md) |
 | Catalog | `src/features/catalog/` | Implemented | [catalog.md](catalog.md) |
-| Booking | `src/features/booking/` | Status labels only; booking flow `Planned` | Not documented yet (status labels: [account.md](account.md)) |
+| Booking | `src/features/booking/` | Implemented | [booking.md](booking.md) |
 | Auth | `src/features/auth/` | Implemented | [auth.md](auth.md) |
-| Payments | `src/features/payments/` | `Planned` | Not documented yet |
-| Account | `src/features/account/` | Bookings list; cancel `Planned` | [account.md](account.md) |
+| Payments | `src/features/payments/` | Implemented (Stripe test mode) | [payments.md](payments.md) |
+| Account | `src/features/account/` | Implemented | [account.md](account.md) |
 | Admin | `src/features/admin/` | Upcoming list; schedule `Planned` | [admin.md](admin.md) |
 | Emails | `src/features/emails/` | `Planned` | Not documented yet |
