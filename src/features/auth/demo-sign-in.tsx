@@ -35,7 +35,7 @@ export default function DemoSignIn({ next }: Props) {
     <Card className="bg-surface-muted/60">
       <h2 className="font-display text-xl font-semibold">Just looking around?</h2>
       <p className="mt-1 text-sm text-muted">
-        Sign in with a demo account in one click. Demo accounts are shared with other visitors.
+        Sign in with a demo account in one click. Demo data is reset every day.
       </p>
       <form action={signInAsDemo} className="mt-5 space-y-2">
         <input type="hidden" name="next" value={next} />

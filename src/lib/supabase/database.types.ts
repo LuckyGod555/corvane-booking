@@ -281,6 +281,13 @@ export type Database = {
           starts_at: string
         }[]
       }
+      mark_booking: {
+        Args: {
+          p_booking_id: string
+          p_status: Database["public"]["Enums"]["booking_status"]
+        }
+        Returns: undefined
+      }
     }
     Enums: {
       booking_status:

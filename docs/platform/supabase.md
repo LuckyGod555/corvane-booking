@@ -6,8 +6,8 @@ How the app talks to Supabase. Which client to use depends on where the code run
 | --- | --- | --- | --- |
 | Server | `server.ts` | Publishable + session cookies | Server Components, actions, route handlers acting as the signed-in user; RLS applies |
 | Public | `public.ts` | Publishable, no session | Data that is the same for everyone (catalog) inside `use cache` |
-| Admin | `admin.ts` | Secret | Server-only code that must bypass RLS: booking reads and writes for payments and the Stripe webhook ([payments](../modules/payments.md)); demo reset `Planned`. `scripts/demo-users.mts` runs outside Next.js and creates its own secret-key client |
-| Browser | `client.ts` | Publishable | Client Components (Realtime `Planned`) |
+| Admin | `admin.ts` | Secret | Server-only code that must bypass RLS: booking reads and writes for payments and the Stripe webhook ([payments](../modules/payments.md)), the daily [demo reset](../modules/demo.md). `scripts/demo-reset.mts` runs outside Next.js and creates its own secret-key client |
+| Browser | `client.ts` | Publishable + session cookies | Client Components: free times in the booking flow, Realtime in the admin schedule |
 
 ## Rules
 

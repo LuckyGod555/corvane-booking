@@ -10,7 +10,7 @@
 | Layout | `src/components/layout/` | Site chrome shared by every public page |
 | Helpers | `src/lib/` | Formatting, class names, site constants, [Supabase clients](platform/supabase.md) |
 | Proxy | `src/proxy.ts` | Refreshes the session cookies; optimistic redirect of protected routes. Not run for `/api/*` |
-| API | `src/app/api/` | Route handlers for external callers (Stripe webhook) |
+| API | `src/app/api/` | Route handlers for external callers: Stripe webhook, Vercel Cron |
 
 A feature may import the kit, layout and helpers; the kit imports only helpers. The site header is the one place where layout imports a feature: it renders the account slot from auth. Features may import `requireUser`/`requireAdmin` from auth, the catalog types and the booking status labels; otherwise they do not import each other's internals.
 

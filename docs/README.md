@@ -4,7 +4,7 @@ Online booking for a fictional barbershop, built as a portfolio project. Custome
 
 ## State of the documentation
 
-The project is being built. Implemented: theme, UI kit, public layout, home page with the catalog from the database, sign-in and sign-up with demo accounts, the booking flow with Stripe Checkout (test mode), webhook confirmation, pay-later and cancellation with refunds, the customer bookings list and a basic admin list. The admin schedule, emails and the daily demo reset are `Planned` — see the module index.
+The project is being built. Implemented: theme, UI kit, public layout, home page with the catalog from the database, sign-in and sign-up with demo accounts, the booking flow with Stripe Checkout (test mode), webhook confirmation, pay-later and cancellation with refunds, the customer bookings list, the admin day schedule with live updates and the daily demo reset. Confirmation emails are `Planned` — see the module index.
 
 ## Reading order
 
@@ -24,7 +24,8 @@ The project is being built. Implemented: theme, UI kit, public layout, home page
 | `src/components/layout/` | Site header, footer, navigation |
 | `src/lib/` | Small shared helpers, site constants, Supabase clients |
 | `src/proxy.ts` | Session refresh and optimistic route protection |
-| `scripts/` | Maintenance scripts (`pnpm demo:users`) |
+| `scripts/` | Maintenance scripts (`pnpm demo:reset`) |
+| `vercel.json` | Vercel Cron schedule |
 | `supabase/` | SQL migrations, seed data and Supabase CLI config (`config.jsonc`, local development only) |
 | `docs/` | This documentation |
 

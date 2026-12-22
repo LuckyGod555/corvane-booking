@@ -13,7 +13,7 @@
         "src/lib/stripe/server.ts": "d39b2d9452a245cf",
         "src/lib/supabase/admin.ts": "c28b27842cff4865",
         "src/lib/supabase/client.ts": "fd95b6ad9701ea99",
-        "src/lib/supabase/database.types.ts": "0585d65bf47838d7",
+        "src/lib/supabase/database.types.ts": "1b5760faa9479945",
         "src/lib/supabase/env.ts": "ac74a2f1c24a6ddf",
         "src/lib/supabase/public.ts": "9f8c02ba74ab7097",
         "src/lib/supabase/server.ts": "1e897866a98cecc3"
@@ -24,6 +24,7 @@
         "supabase/migrations/20261221120000_init.sql": "4a3ba64683089961",
         "supabase/migrations/20261221130000_hardening.sql": "99afcaf64f672ff2",
         "supabase/migrations/20261222120000_payment_hold.sql": "5b0dde6c31db733d",
+        "supabase/migrations/20261222140000_admin_rules.sql": "44b35505c2a05f2f",
         "supabase/seed.sql": "a66a871898ccdd52"
       }
     },
@@ -39,19 +40,22 @@
     },
     "docs/modules/admin.md": {
       "files": {
-        "src/app/(site)/admin/page.tsx": "cbfb3474ef5d99d3",
-        "src/features/admin/queries.ts": "48c34ddff6c59f05",
-        "src/features/admin/upcoming-bookings.tsx": "4789317fb867c3ce"
+        "src/app/(site)/admin/page.tsx": "9ed00e140fe5ddfc",
+        "src/features/admin/actions.ts": "7458df3db83b1379",
+        "src/features/admin/day-schedule.tsx": "d3dde8312e760161",
+        "src/features/admin/realtime-refresh.tsx": "3cd421a18c1f908e",
+        "src/features/admin/schedule-grid.tsx": "d10c85d32929b9e0",
+        "src/features/admin/schedule-queries.ts": "d41bc0ed29573408",
+        "src/features/admin/schedule-types.ts": "cf46216fed8ea9c2"
       }
     },
     "docs/modules/auth.md": {
       "files": {
-        "scripts/demo-users.mts": "14b4d39bd28a8d7c",
         "src/app/(site)/login/page.tsx": "c45175d11331300e",
         "src/features/auth/actions.ts": "2e0716b1b94989db",
         "src/features/auth/auth-panel.tsx": "18e72e284d33eb27",
         "src/features/auth/demo-accounts.ts": "af7e60eea1b7c57a",
-        "src/features/auth/demo-sign-in.tsx": "b94237c4957e9a1b",
+        "src/features/auth/demo-sign-in.tsx": "463aa64215134be6",
         "src/features/auth/mobile-user-links.tsx": "4386adb72e7ba85a",
         "src/features/auth/safe-next.ts": "cb0a4f2154625657",
         "src/features/auth/schemas.ts": "f0fc3672a3df8da4",
@@ -79,6 +83,14 @@
       "files": {
         "src/features/catalog/queries.ts": "e471ecdfc2fe3d40",
         "src/features/catalog/types.ts": "fba6a76b7490cf11"
+      }
+    },
+    "docs/modules/demo.md": {
+      "files": {
+        "scripts/demo-reset.mts": "cd534447c7c3e5e1",
+        "src/app/api/cron/reset-demo/route.ts": "4ef43044369c50df",
+        "src/features/demo/reset.ts": "80808b0079acf1d1",
+        "vercel.json": "ab89fdcd034f5299"
       }
     },
     "docs/modules/home.md": {
@@ -117,7 +129,7 @@
       "files": {
         "src/lib/supabase/admin.ts": "c28b27842cff4865",
         "src/lib/supabase/client.ts": "fd95b6ad9701ea99",
-        "src/lib/supabase/database.types.ts": "0585d65bf47838d7",
+        "src/lib/supabase/database.types.ts": "1b5760faa9479945",
         "src/lib/supabase/env.ts": "ac74a2f1c24a6ddf",
         "src/lib/supabase/public.ts": "9f8c02ba74ab7097",
         "src/lib/supabase/server.ts": "1e897866a98cecc3"

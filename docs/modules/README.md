@@ -10,5 +10,6 @@ Product modules. Each lives in `src/features/<module>/` and has one document her
 | Auth | `src/features/auth/` | Implemented | [auth.md](auth.md) |
 | Payments | `src/features/payments/` | Implemented (Stripe test mode) | [payments.md](payments.md) |
 | Account | `src/features/account/` | Implemented | [account.md](account.md) |
-| Admin | `src/features/admin/` | Upcoming list; schedule `Planned` | [admin.md](admin.md) |
+| Admin | `src/features/admin/` | Implemented | [admin.md](admin.md) |
+| Demo data | `src/features/demo/` | Implemented | [demo.md](demo.md) |
 | Emails | `src/features/emails/` | `Planned` | Not documented yet |

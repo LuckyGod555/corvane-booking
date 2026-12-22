@@ -1,6 +1,6 @@
 # Schema: public
 
-> Status: Implemented 2026-12-21 — migrations in `supabase/migrations/`, seed in `supabase/seed.sql`, applied to the Supabase project `corvane-booking` (region `us-east-1`). Written by: booking, payments, admin (`Planned`). Read by: catalog, booking, account, admin (`Planned`).
+> Status: Implemented 2026-12-21 — migrations in `supabase/migrations/`, seed in `supabase/seed.sql`, applied to the Supabase project `corvane-booking` (region `us-east-1`). Written by: booking, payments, admin, demo reset. Read by: catalog, booking, account, admin.
 
 Purpose: catalog of services and barbers, barber schedules, customer profiles and bookings, plus processed Stripe events.
 
@@ -98,15 +98,14 @@ Constraints: PK `id`; exclusion constraint `bookings_no_overlap` — no two `pen
 
 ## Access (Row Level Security)
 
-RLS is enabled on every table. `(select auth.uid())` and `(select private.is_admin())` are wrapped in sub-selects so Postgres evaluates them once per query. On `barbers`, `services` and `working_hours` admin writes use separate insert, update and delete policies; `barber_services` has insert and delete only. So each table has one read policy per role.
+RLS is enabled on every table. `(select auth.uid())` and `(select private.is_admin())` are wrapped in sub-selects so Postgres evaluates them once per query. Clients have no write rights on the catalog tables (`barbers`, `services`, `barber_services`, `working_hours`) and no update rights on `bookings`; the catalog is changed by migrations, bookings by database functions and the server (`20261222140000_admin_rules.sql`).
 
 | Table | anon | authenticated customer | admin |
 | --- | --- | --- | --- |
 | `profiles` | — | Read and update own row; only `full_name`, `phone` are updatable (column grant) | Read all |
-| `barbers`, `services` | Read active | Read active | Read all, write |
-| `barber_services` | Read | Read | Read, insert, delete |
-| `working_hours` | Read | Read | Read, write |
-| `bookings` | — | Read own; no direct insert, update or delete | Read all; update `status` only (column grant) |
+| `barbers`, `services` | Read active | Read active | Read all |
+| `barber_services`, `working_hours` | Read | Read | Read |
+| `bookings` | — | Read own; no direct insert, update or delete | Read all; status changes only through `mark_booking` |
 | `stripe_events` | — | — | — |
 
 The server writes payment fields with the service role key, which bypasses RLS.
@@ -118,9 +117,10 @@ The server writes payment fields with the service role key, which bypasses RLS.
 | `private.is_admin()` | anon and authenticated have EXECUTE, which the policies need; not callable over the API because `private` is not an exposed schema | `true` if the caller's profile has role `admin`; `false` for anon |
 | `get_available_slots(service, date, barber?)` | anon, authenticated | Free start times for an active service on that local date, per active barber who performs it, on a 15-minute grid from the barber's shift start: inside the shift, at least 30 minutes from now, at most 30 days ahead, not overlapping a confirmed booking or an unexpired hold. Returns only `barber_id` and `starts_at` |
 | `create_booking(service, starts_at, barber?)` | authenticated | Active service only. Validates the time: minutes on a 15-minute clock grid, at least 30 minutes ahead, at most 30 days ahead, inside the barber's shift and ending on the same local date. Allows at most 3 active holds per customer. Candidate barbers are active and perform the service; with a barber given only that barber is tried, otherwise barbers are tried by `sort_order`. Expired overlapping holds of the candidate are set to `cancelled` with `cancelled_at`, then a `pending` booking is inserted with the service's price and a 35-minute hold (`20261222120000_payment_hold.sql`; the Stripe session lives 30 minutes). Errors: `not_authenticated`, `service_not_found`, `invalid_time`, `too_many_holds`, `slot_unavailable` |
+| `mark_booking(booking, status)` | authenticated | Raises `not_authorized` unless the caller is admin and `invalid_status` unless the status is `completed` or `no_show`; updates only a `confirmed` booking whose `starts_at` has passed, otherwise `not_markable` |
 | `handle_new_user()` | Trigger only | Creates the profile |
 
-All functions are `security definer` with an empty `search_path`. The Supabase security advisor flags `get_available_slots` and `create_booking` as callable `security definer` functions and `stripe_events` as a table with RLS and no policies; all three are intentional. It also warns that leaked-password protection is off (an Auth setting; not checked whether the Free plan offers it).
+All functions are `security definer` with an empty `search_path`. The Supabase security advisor flags `get_available_slots`, `create_booking` and `mark_booking` as callable `security definer` functions and `stripe_events` as a table with RLS and no policies; all are intentional. It also warns that leaked-password protection is off (an Auth setting; not checked whether the Free plan offers it).
 
 ## Seed data
 
