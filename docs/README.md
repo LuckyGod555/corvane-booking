@@ -27,7 +27,7 @@ The project is being built. Implemented: theme, UI kit, public layout, home page
 | `scripts/` | Maintenance scripts (`pnpm demo:reset`) |
 | `vercel.json` | Vercel Cron schedule |
 | `supabase/` | SQL migrations, seed data, database tests (`tests/`) and Supabase CLI config (`config.jsonc`, local development only) |
-| `docs/` | This documentation |
+| `docs/` | This documentation; `docs/screenshots/` holds the README images |
 
 ## Where each fact lives
 
