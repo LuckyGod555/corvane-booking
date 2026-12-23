@@ -223,6 +223,9 @@ export const resetDemo = async (
   for (let offset = -daysBack; offset <= daysAhead; offset += 1) {
     const day = addDays(today, offset);
     const date = format(day, "yyyy-MM-dd");
+    const upcoming = offset >= 0;
+    const occupancy = upcoming ? 0.35 : 0.6;
+    const gapSteps = upcoming ? 4 : 3;
     const shifts = hours.data.filter(
       (row) => row.weekday === day.getDay() && activeBarbers.has(row.barber_id)
     );
@@ -252,7 +255,7 @@ export const resetDemo = async (
             overlaps(booking.start, booking.end, startsAt.getTime(), endsAt.getTime())
         );
 
-        if (!clash && next() < 0.55) {
+        if (!clash && next() < occupancy) {
           const past = endsAt.getTime() < now.getTime();
           const status: BookingStatus = past
             ? next() < 0.1
@@ -271,7 +274,7 @@ export const resetDemo = async (
           });
           cursor += service.duration_min;
         } else {
-          cursor += 15 * (1 + Math.floor(next() * 3));
+          cursor += 15 * (1 + Math.floor(next() * gapSteps)) + (upcoming ? 30 : 0);
         }
       }
     }

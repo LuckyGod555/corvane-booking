@@ -93,7 +93,7 @@
       "files": {
         "scripts/demo-reset.mts": "cd534447c7c3e5e1",
         "src/app/api/cron/reset-demo/route.ts": "4ef43044369c50df",
-        "src/features/demo/reset.ts": "80808b0079acf1d1",
+        "src/features/demo/reset.ts": "f83da8615c096ae1",
         "vercel.json": "ab89fdcd034f5299"
       }
     },
