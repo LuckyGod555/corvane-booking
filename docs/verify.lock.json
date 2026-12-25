@@ -76,8 +76,8 @@
         "src/features/booking/booking-page.tsx": "df422a725a1f09e0",
         "src/features/booking/booking-summary.tsx": "b8bf9c7cd0a0fe14",
         "src/features/booking/booking-wizard.tsx": "9d8fbd16dd26b0f9",
-        "src/features/booking/dates.test.ts": "ab5d3f782f676771",
-        "src/features/booking/dates.ts": "faa5c41fa075fc05",
+        "src/features/booking/dates.test.ts": "ec208fbc0b8cfdee",
+        "src/features/booking/dates.ts": "7f9d57a0effb9e59",
         "src/features/booking/status.test.ts": "007dddee9709f64c",
         "src/features/booking/status.ts": "f54da9f180759f1a",
         "src/features/booking/use-slots.ts": "ddaf4ada5ee3aaa1"
@@ -99,9 +99,12 @@
     },
     "docs/modules/home.md": {
       "files": {
-        "src/app/(site)/page.tsx": "0c571bf131879c71",
+        "src/app/(site)/page.tsx": "d5f5c672a369609f",
         "src/features/home/barbers-section.tsx": "e1f8283f5a47e867",
-        "src/features/home/hero.tsx": "95c68f11d6661775",
+        "src/features/home/hero.tsx": "7d9672ef9136b595",
+        "src/features/home/quick-booking-picker.tsx": "76836bc716a3ab60",
+        "src/features/home/quick-booking-times.tsx": "aa4a9ae83ec6c905",
+        "src/features/home/quick-booking.tsx": "b62be793ef8e28ed",
         "src/features/home/section-heading.tsx": "0620c77007d6a741",
         "src/features/home/services-section.tsx": "fbdacb4b5b641856",
         "src/features/home/steps-section.tsx": "2e8f7de81935983d",
@@ -143,7 +146,7 @@
       "files": {
         ".github/workflows/ci.yml": "900528a6d5f16d1b",
         "src/features/auth/safe-next.test.ts": "ce20a549433f4df2",
-        "src/features/booking/dates.test.ts": "ab5d3f782f676771",
+        "src/features/booking/dates.test.ts": "ec208fbc0b8cfdee",
         "src/features/booking/status.test.ts": "007dddee9709f64c",
         "src/lib/format.test.ts": "d36c817752fa6666",
         "supabase/tests/database.test.ts": "9645afdaa6f5efa0",

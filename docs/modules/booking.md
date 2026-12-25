@@ -27,7 +27,7 @@ Database rules behind this flow (slot grid, lead time, hold limit, no overlaps):
 | `booking-summary.tsx` | Summary card and submit button |
 | `use-slots.ts` | Loads free times from the database |
 | `actions.ts` | `startBooking` server action |
-| `dates.ts` | Shop date range, weekday of a `yyyy-MM-dd` date |
+| `dates.ts` | Shop date range, weekday of a `yyyy-MM-dd` date; upcoming working dates and even spreading of times for the [home page card](home.md#quick-booking-card) |
 | `status.ts` | Status labels, tones, `displayStatus` |
 
 Route: `src/app/(site)/book/page.tsx`.

@@ -6,13 +6,13 @@ import StepsSection from "@/features/home/steps-section";
 import VisitSection from "@/features/home/visit-section";
 
 export default async function HomePage() {
-  const { services, barbers } = await getCatalog();
+  const catalog = await getCatalog();
 
   return (
     <>
-      <Hero />
-      <ServicesSection services={services} />
-      <BarbersSection barbers={barbers} />
+      <Hero catalog={catalog} />
+      <ServicesSection services={catalog.services} />
+      <BarbersSection barbers={catalog.barbers} />
       <StepsSection />
       <VisitSection />
     </>

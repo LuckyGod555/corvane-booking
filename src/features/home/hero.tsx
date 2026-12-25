@@ -1,12 +1,14 @@
 import { CalendarCheck, CreditCard, Star } from "lucide-react";
-import Avatar from "@/components/ui/avatar";
 import Badge from "@/components/ui/badge";
 import ButtonLink from "@/components/ui/button-link";
-import Card from "@/components/ui/card";
+import type { Catalog } from "@/features/catalog/types";
+import QuickBooking from "./quick-booking";
 
-const previewSlots = ["10:00", "10:45", "11:30", "13:15", "14:00", "15:30"];
+interface Props {
+  catalog: Catalog;
+}
 
-export default function Hero() {
+export default function Hero({ catalog }: Props) {
   return (
     <section className="relative overflow-hidden">
       <div
@@ -54,35 +56,7 @@ export default function Hero() {
             </div>
           </dl>
         </div>
-        <Card aria-hidden className="relative mx-auto w-full max-w-md shadow-pop lg:ml-auto">
-          <div className="flex items-center gap-3">
-            <Avatar name="Marcus Hale" />
-            <div className="min-w-0 flex-1">
-              <p className="font-medium">Skin Fade</p>
-              <p className="text-sm text-muted">with Marcus Hale · 60 min</p>
-            </div>
-            <p className="font-display text-xl font-semibold">$50</p>
-          </div>
-          <div className="my-5 h-px bg-border" />
-          <p className="mb-3 text-sm font-medium">Thursday, available times</p>
-          <div className="grid grid-cols-3 gap-2">
-            {previewSlots.map((slot) => (
-              <span
-                key={slot}
-                className={
-                  slot === "13:15"
-                    ? "flex h-10 items-center justify-center rounded-lg bg-primary text-sm font-medium text-primary-fg tabular-nums"
-                    : "flex h-10 items-center justify-center rounded-lg border border-border-strong text-sm font-medium tabular-nums"
-                }
-              >
-                {slot}
-              </span>
-            ))}
-          </div>
-          <div className="mt-5 flex h-11 items-center justify-center rounded-lg bg-accent text-sm font-medium text-accent-fg">
-            Pay $50 and confirm
-          </div>
-        </Card>
+        <QuickBooking catalog={catalog} />
       </div>
     </section>
   );

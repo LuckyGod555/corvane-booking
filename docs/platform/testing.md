@@ -11,7 +11,7 @@ Automated checks: unit tests for pure logic, database tests that run every migra
   | --- | --- |
   | `src/features/auth/safe-next.test.ts` | Open-redirect guard |
   | `src/features/booking/status.test.ts` | `displayStatus` and status labels |
-  | `src/features/booking/dates.test.ts` | Bookable range in shop time, weekday of a date |
+  | `src/features/booking/dates.test.ts` | Bookable range in shop time, weekday of a date, upcoming working dates, even spreading of a list |
   | `src/lib/format.test.ts` | Prices, durations, New York time in winter and summer |
 
 - **Database tests** (`supabase/tests/`). `harness.ts` starts PGlite (PostgreSQL compiled to WebAssembly, with `btree_gist`), creates stand-ins for what Supabase provides (`auth` schema and `auth.users`, `auth.uid()` read from a session setting, the `anon` and `authenticated` roles, the `supabase_realtime` publication), then applies every file in `supabase/migrations` in order and `supabase/seed.sql`. `as(user, sql)` runs a query as that user (or as `anon`), so RLS and grants apply. `database.test.ts` covers:
